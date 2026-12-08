@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing Task 2 考前快速回顾与互动训练讲义</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: {
+          50: '#f0f4f8',
+          100: '#d9e2ec',
+          200: '#bcccdc',
+          600: '#2b547e',
+          700: '#1e3a5f',
+          800: '#162c49',
+          900: '#0f2035',
+        }
+      },
+      fontFamily: {
+        sans: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        en: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .en-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.22s ease-out;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+  .essay-subpanel {
+    display: none;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .essay-subpanel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Custom subtle scrollbar for horizontal nav on mobile */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-navy-700 selection:text-white">
+
+<!-- Toast Notification for Copy & Feedback -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-navy-800 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all">
+  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+  <span id="toast-msg">已复制到剪贴板</span>
+</div>
+
+<!-- Top Header Banner -->
+<header class="bg-navy-700 text-white border-b-4 border-amber-500 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-navy-800 border border-navy-600 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2 en-text">
+          IELTS Academic &amp; General Training · Pre-Exam Interactive Handout
+        </div>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white">
+          IELTS Writing Task 2 考前快速回顾讲义
+        </h1>
+        <p class="text-navy-100 text-xs sm:text-sm mt-1">
+          题型识别 · 文章结构 · 范文结构拆解微练习 · 热点话题思路库
+        </p>
+      </div>
+
+      <!-- Global Progress Tracker Card -->
+      <div class="bg-navy-800/90 border border-navy-600 rounded-xl px-4 py-3 flex items-center gap-4 shrink-0">
+        <div>
+          <div class="text-xs text-navy-200">微练习完成进度</div>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <span id="global-score-count" class="text-xl font-bold text-emerald-400 en-text">0</span>
+            <span class="text-xs text-navy-200 en-text">/ 5 题型已达标</span>
+          </div>
+        </div>
+        <div class="w-24 sm:w-28">
+          <div class="w-full bg-navy-900 rounded-full h-2 overflow-hidden">
+            <div id="global-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-[11px] text-navy-200 mt-1 text-right" id="global-progress-pct">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Tabs -->
+  <nav class="bg-navy-800 border-t border-navy-600/60 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar">
+      <button onclick="switchMainTab('tab1')" id="btn-tab1" class="main-tab-btn active flex items-center gap-2 px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-white whitespace-nowrap transition-colors">
+        <span class="w-5 h-5 rounded-full bg-amber-500 text-navy-900 text-xs font-bold flex items-center justify-center en-text">1</span>
+        <span>五大题型精讲 + 5分钟微练习</span>
+      </button>
+      <button onclick="switchMainTab('tab2')" id="btn-tab2" class="main-tab-btn flex items-center gap-2 px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-navy-200 hover:text-white whitespace-nowrap transition-colors">
+        <span class="w-5 h-5 rounded-full bg-navy-600 text-white text-xs font-bold flex items-center justify-center en-text">2</span>
+        <span>八大热点话题思路库 (Ideas Bank)</span>
+      </button>
+      <button onclick="switchMainTab('tab3')" id="btn-tab3" class="main-tab-btn flex items-center gap-2 px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-navy-200 hover:text-white whitespace-nowrap transition-colors">
+        <span class="w-5 h-5 rounded-full bg-navy-600 text-white text-xs font-bold flex items-center justify-center en-text">3</span>
+        <span>万能论证 (PEEL) 与高频表达</span>
+      </button>
+      <button onclick="switchMainTab('tab4')" id="btn-tab4" class="main-tab-btn flex items-center gap-2 px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-navy-200 hover:text-white whitespace-nowrap transition-colors">
+        <span class="w-5 h-5 rounded-full bg-navy-600 text-white text-xs font-bold flex items-center justify-center en-text">4</span>
+        <span>考前检查清单 &amp; 40分钟模拟</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Main Workspace -->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: 五大题型精讲 + 范文结构 5 分钟微练习                              -->
+  <!-- ===================================================================== -->
+  <section id="tab1" class="tab-panel active">
+    <!-- Sub-Navigation Pills for 5 Essay Types -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-navy-700">选择题型进入精讲与 5 分钟结构训练：</span>
+        <span class="text-xs text-slate-500">点击表达句可一键复制 · 每题均含即时批改与完整范文</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5" id="essay-type-nav">
+        <button onclick="switchEssayType(0)" id="etype-btn-0" class="etype-btn active text-left p-3 rounded-xl border-2 border-navy-700 bg-navy-50 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-navy-700 en-text">TYPE 01</span>
+            <span id="badge-done-0" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">✓ 已完成</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-0.5">Opinion Essay</div>
+          <div class="text-xs text-slate-600">观点类 / 同意与否</div>
+        </button>
+
+        <button onclick="switchEssayType(1)" id="etype-btn-1" class="etype-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-navy-600 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 en-text">TYPE 02</span>
+            <span id="badge-done-1" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">✓ 已完成</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-0.5">Discussion Essay</div>
+          <div class="text-xs text-slate-600">讨论双方观点</div>
+        </button>
+
+        <button onclick="switchEssayType(2)" id="etype-btn-2" class="etype-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-navy-600 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 en-text">TYPE 03</span>
+            <span id="badge-done-2" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">✓ 已完成</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-0.5">Adv / Disadv</div>
+          <div class="text-xs text-slate-600">利弊分析类</div>
+        </button>
+
+        <button onclick="switchEssayType(3)" id="etype-btn-3" class="etype-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-navy-600 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 en-text">TYPE 04</span>
+            <span id="badge-done-3" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">✓ 已完成</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-0.5">Problems &amp; Solutions</div>
+          <div class="text-xs text-slate-600">问题与解决方案类</div>
+        </button>
+
+        <button onclick="switchEssayType(4)" id="etype-btn-4" class="etype-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-navy-600 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 en-text">TYPE 05</span>
+            <span id="badge-done-4" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">✓ 已完成</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-0.5">Two-part Questions</div>
+          <div class="text-xs text-slate-600">双问题 / 具体问题类</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Container for Dynamic Essay Type Panels -->
+    <div id="essay-panels-container"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: 八大热点话题常用思路库 (Ideas Bank)                              -->
+  <!-- ===================================================================== -->
+  <section id="tab2" class="tab-panel">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-navy-700">PART 2 热点话题常用思路库（Ideas Bank）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            考场上不需要追求特别新颖的观点。从<strong>个人、家庭、学校、社会、经济、环境</strong>六大维度切入，解释清楚因果链条即可形成高分论证。
+          </p>
+        </div>
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72 shrink-0">
+          <input type="text" id="ideas-search" oninput="renderIdeasBank()" placeholder="搜索话题、中文观点或英文词汇..." class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-700/15">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </div>
+      </div>
+
+      <!-- Topic Filter Pills -->
+      <div id="topic-filters" class="flex flex-wrap gap-2 pb-2 border-b border-slate-100"></div>
+    </div>
+
+    <!-- Rendered Topic Cards -->
+    <div id="ideas-container" class="space-y-6"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: 万能论证方法与高频表达                                          -->
+  <!-- ===================================================================== -->
+  <section id="tab3" class="tab-panel space-y-6">
+    <!-- 1. PEEL Interactive Stepper -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Paragraph Expansion Method</span>
+          <h2 class="text-lg sm:text-xl font-bold text-navy-700 mt-0.5">1. 万能论证逻辑（PEEL 四步展开法）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            写主体段时按 <strong>观点（Point）→ 解释（Explanation）→ 结果（Result）→ 例子（Example）</strong> 逐步推进。点击下方按钮逐步构建段落：
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="advancePeelStep()" class="px-4 py-2 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+            逐步展开下一步 →
+          </button>
+          <button onclick="resetPeelStep()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+            重置
+          </button>
+        </div>
+      </div>
+
+      <!-- PEEL 4 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5" id="peel-cards">
+        <div data-peel="1" class="peel-card rounded-xl border-2 border-navy-700 bg-navy-50/70 p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-navy-700 text-white text-xs font-bold en-text">1. POINT 观点</span>
+            <span class="text-xs font-semibold text-navy-700">中心句</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">直接亮明本段核心分论点，紧扣题目关键词。</p>
+          <p class="text-sm font-medium text-slate-900 en-text bg-white p-2.5 rounded-lg border border-slate-200">
+            Online learning offers greater flexibility.
+          </p>
+        </div>
+
+        <div data-peel="2" class="peel-card rounded-xl border border-slate-200 bg-slate-50/60 opacity-50 p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-teal-700 text-white text-xs font-bold en-text">2. EXPLANATION 解释</span>
+            <span class="text-xs font-semibold text-teal-700">阐明机制</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">解释“为什么”或“是如何运作的”。</p>
+          <p class="text-sm font-medium text-slate-900 en-text bg-white p-2.5 rounded-lg border border-slate-200">
+            Students can access learning materials at any time and study at their own pace.
+          </p>
+        </div>
+
+        <div data-peel="3" class="peel-card rounded-xl border border-slate-200 bg-slate-50/60 opacity-50 p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold en-text">3. RESULT 结果</span>
+            <span class="text-xs font-semibold text-indigo-700">推导影响</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">说明这一机制带来的直接好处或深远影响。</p>
+          <p class="text-sm font-medium text-slate-900 en-text bg-white p-2.5 rounded-lg border border-slate-200">
+            This is particularly beneficial for those who have busy schedules or live in remote areas.
+          </p>
+        </div>
+
+        <div data-peel="4" class="peel-card rounded-xl border border-slate-200 bg-slate-50/60 opacity-50 p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold en-text">4. EXAMPLE 例子</span>
+            <span class="text-xs font-semibold text-amber-700">具体佐证</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">用简短具体的场景佐证（可选，避免编造数据）。</p>
+          <p class="text-sm font-medium text-slate-900 en-text bg-white p-2.5 rounded-lg border border-slate-200">
+            For example, students in rural areas can take online courses offered by top universities without having to move to big cities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Assembled Paragraph Preview -->
+      <div class="rounded-xl bg-slate-900 text-slate-100 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">实时合成主体段预览（Topic: Online learning）</span>
+          <button onclick="copyAssembledPeel()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            复制完整段落
+          </button>
+        </div>
+        <p id="peel-assembled-text" class="text-sm sm:text-base leading-relaxed en-text">
+          <span class="text-sky-300">Online learning offers greater flexibility.</span>
+        </p>
+        <p class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-slate-800">
+          💡 提示：不需要每个主体段都强行加入例子，但<strong>观点（Point）和解释（Explanation）必须充分</strong>。
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. High-Frequency Expressions Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Causal Expressions -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base sm:text-lg font-bold text-navy-700">2. 高频因果表达（点击即可复制）</h3>
+          <span class="text-xs text-slate-500">Cause &amp; Effect</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-navy-700 text-white text-left">
+                <th class="py-2 px-3 rounded-tl-lg w-28">功能</th>
+                <th class="py-2 px-3 rounded-tr-lg">地道表达</th>
+              </tr>
+            </thead>
+            <tbody id="causal-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contrast & Government Expressions -->
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-bold text-navy-700">3. 高频对比与让步表达</h3>
+            <span class="text-xs text-slate-500">Contrast &amp; Concession</span>
+          </div>
+          <div id="contrast-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-bold text-navy-700">4. 政府类题目常用表达</h3>
+            <span class="text-xs text-slate-500">Policy &amp; Solutions</span>
+          </div>
+          <div id="gov-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Hedging / Avoiding Overgeneralization -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-navy-700">5. 避免过于绝对的表达（Hedging 学术严谨度提升）</h3>
+          <p class="text-xs text-slate-600 mt-0.5">雅思评分标准强调论证严谨性，将绝对化词汇替换为客观限定表达，立刻提升学术感。</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="hedging-cards"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: 考前最后检查清单 & 40分钟模拟                                   -->
+  <!-- ===================================================================== -->
+  <section id="tab4" class="tab-panel space-y-6">
+    <!-- 40-Min Exam Pacing Simulator -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Time Management &amp; Word Count</span>
+          <h2 class="text-lg sm:text-xl font-bold text-navy-700 mt-0.5">Task 2 考场 40 分钟时间分配与模拟计时器</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            建议总用时约 <strong>40 分钟</strong>；建议字数：<strong>260–290 词左右</strong>（官方最低要求 250 词，不必为了追求字数而牺牲语言准确性）。
+          </p>
+        </div>
+
+        <!-- Live 40-min Simulator Widget -->
+        <div class="bg-navy-50 border border-navy-200 rounded-xl px-4 py-3 flex items-center gap-4 shrink-0">
+          <div>
+            <div class="text-[11px] font-semibold text-navy-700 uppercase">全真 40 分钟倒计时</div>
+            <div id="exam-timer-display" class="text-2xl font-bold text-navy-900 en-text tracking-tight">40:00</div>
+            <div id="exam-phase-label" class="text-xs font-medium text-amber-700">当前阶段：准备开始</div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="toggleExamTimer()" id="exam-timer-btn" class="px-3.5 py-1.5 rounded-lg bg-navy-700 hover:bg-navy-800 text-white text-xs font-semibold transition-colors">
+              开始模拟
+            </button>
+            <button onclick="resetExamTimer()" class="px-3.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium transition-colors">
+              重置
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Pacing Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+        <div class="md:col-span-2 rounded-xl bg-amber-50 border-2 border-amber-400 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-800">阶段 1</span>
+            <span class="text-xs font-bold text-amber-700 en-text">5 分钟</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-1">审题、构思、列提纲</div>
+          <p class="text-xs text-slate-600 mt-1">划限定词、定题型、写下立场与每段核心关键词。</p>
+        </div>
+
+        <div class="md:col-span-8 rounded-xl bg-navy-50 border-2 border-navy-700 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-navy-700">阶段 2（核心输出）</span>
+            <span class="text-xs font-bold text-navy-700 en-text">30 分钟</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-1">正文写作（目标 260–290 词）</div>
+          <p class="text-xs text-slate-600 mt-1">引言约 40 词 → 主体段 1 约 90–100 词 → 主体段 2 约 90–100 词 → 结尾约 40 词。按 PEEL 展开。</p>
+        </div>
+
+        <div class="md:col-span-2 rounded-xl bg-emerald-50 border-2 border-emerald-500 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-800">阶段 3</span>
+            <span class="text-xs font-bold text-emerald-700 en-text">5 分钟</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-1">语法与拼写检查</div>
+          <p class="text-xs text-slate-600 mt-1">主谓一致、单复数、时态、冠词及高频词拼写清零。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 14-Item Pre-Exam Checklist -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-navy-700">PART 4 考前最后检查清单（互动自查表）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">写完作文或考前复习时逐项勾选，确保不犯低级失误。</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <span class="text-xs text-slate-500">已核对：</span>
+            <span id="checklist-count" class="text-sm font-bold text-emerald-600 en-text">0 / 14</span>
+          </div>
+          <button onclick="resetChecklist()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700">
+            清空勾选
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist Progress Bar -->
+      <div class="w-full bg-slate-100 rounded-full h-2.5 mb-6 overflow-hidden">
+        <div id="checklist-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="checklist-grid"></div>
+    </div>
+
+    <!-- Three Golden Exam Principles -->
+    <div class="bg-navy-800 text-white rounded-2xl p-5 sm:p-6 shadow-sm border-l-8 border-amber-500">
+      <h3 class="text-base sm:text-lg font-bold text-amber-400 mb-4">最后提醒：考场上的三个黄金原则</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <div class="bg-navy-900/70 border border-navy-700 rounded-xl p-4">
+          <div class="text-xs font-bold text-amber-400 mb-1">原则 01</div>
+          <div class="font-bold text-sm sm:text-base mb-1.5">先保证切题，再追求高级表达</div>
+          <p class="text-xs text-navy-100 leading-relaxed">题目问什么就回答什么。不要为了使用提前背诵的素材而生搬硬套。</p>
+        </div>
+        <div class="bg-navy-900/70 border border-navy-700 rounded-xl p-4">
+          <div class="text-xs font-bold text-amber-400 mb-1">原则 02</div>
+          <div class="font-bold text-sm sm:text-base mb-1.5">论证充分比观点新颖更重要</div>
+          <p class="text-xs text-navy-100 leading-relaxed">一个简单的观点，只要能够解释清楚原因、过程和结果，就可以成为有效论据。</p>
+        </div>
+        <div class="bg-navy-900/70 border border-navy-700 rounded-xl p-4">
+          <div class="text-xs font-bold text-amber-400 mb-1">原则 03</div>
+          <div class="font-bold text-sm sm:text-base mb-1.5">语言准确性比盲目堆砌复杂句更重要</div>
+          <p class="text-xs text-navy-100 leading-relaxed">合理使用从句、非谓语结构和多样化词汇，但不要为了展示语法而牺牲句子准确性。</p>
+        </div>
+      </div>
+      <div class="bg-navy-700/80 border border-navy-600 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-white">
+        🎯 记住：Task 2 的核心不是写出多么惊人的观点，而是清晰地回答问题，并用有逻辑的论证支撑自己的观点。
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-200 py-4 mt-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <span>IELTS Writing Task 2 考前快速回顾与互动训练讲义</span>
+    <span>建议字数 260–290 词 · 考前专注结构与逻辑链条</span>
+  </div>
+</footer>
+
+<script>
+// =========================================================================
+// DATA DEFINITIONS (Complete Handout Content + Model Essays + Micro-Drills)
+// =========================================================================
+
+const ESSAY_TYPES = [
+  {
+    id: 0,
+    title: "1. Opinion Essay（观点类 / 同意与否）",
+    keywords: [
+      "To what extent do you agree or disagree?",
+      "Do you agree or disagree?",
+      "Is this a positive or negative development?"
+    ],
+    question: "Some people believe that university education should be free for everyone, regardless of their financial background. To what extent do you agree or disagree?",
+    focus: "判断题目中的观点是否正确，并明确自己的立场。",
+    stances: [
+      { label: "完全同意 / 不同意", desc: "两个主体段分别论证两个理由。" },
+      { label: "部分同意（含让步段）", desc: "先充分论证己方两个核心理由，再设让步段承认对方合理之处并重申主要立场。" }
+    ],
+    structure: [
+      { part: "Introduction", content: "改写题目 + 明确表明立场" },
+      { part: "Body 1", content: "第一个支持自己观点的理由" },
+      { part: "Body 2", content: "第二个支持自己观点的理由" },
+      { part: "Concession (可选)", content: "让步段：承认另一面合理性（如政府财政压力），但重申长期价值" },
+      { part: "Conclusion", content: "总结观点" }
+    ],
+    expressions: [
+      "I strongly agree with this view because...",
+      "I firmly believe that...",
+      "While I acknowledge that..., I would argue that...",
+      "There are several compelling reasons why..."
+    ],
+    note: "不要在开头表示同意，结尾却改变立场。部分同意也必须有清晰的总体立场。",
+    outline: [
+      "Body 1：免费教育 → 减轻家庭经济负担 → 让贫困家庭的优秀学生获得平等机会。",
+      "Body 2：接受高等教育的人更多 → 培养更多专业人才 → 促进社会发展。",
+      "让步段：政府需要承担较大的财政支出，但教育投资具有长期价值。"
+    ],
+    paragraphs: [
+      {
+        id: "op-p1",
+        order: 1,
+        role: "引言立意段",
+        text: "It is often argued that university education should be free for all students, no matter how much money their families have. I strongly agree with this view because free higher education can provide equal opportunities and bring benefits to society as a whole."
+      },
+      {
+        id: "op-p2",
+        order: 2,
+        role: "核心论点1",
+        text: "Firstly, making university education free can give students from poor families a fair chance to achieve their academic goals. In many countries, the cost of university education is quite high, including tuition fees, accommodation and other living expenses. As a result, some talented students may have to give up their dreams because their families cannot afford these costs. If universities are free, more young people will be able to receive higher education and develop their abilities, regardless of their financial background."
+      },
+      {
+        id: "op-p3",
+        order: 3,
+        role: "核心论点2",
+        text: "Secondly, free university education can benefit the whole society in the long term. When more people have access to higher education, a country can develop a better-educated workforce. These graduates may become doctors, teachers, engineers and other professionals who contribute to economic and social development. For example, a country with more well-trained doctors may be able to provide better healthcare services to its citizens."
+      },
+      {
+        id: "op-p4",
+        order: 4,
+        role: "让步转折段",
+        text: "Admittedly, providing free education requires a large amount of government funding. However, I believe that investing in education is worthwhile because its benefits can last for many years."
+      },
+      {
+        id: "op-p5",
+        order: 5,
+        role: "总结重申段",
+        text: "In conclusion, I strongly believe that university education should be free for everyone, as it promotes equal opportunities and helps develop society."
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "2. Discussion Essay（讨论双方观点）",
+    keywords: [
+      "Discuss both views and give your own opinion.",
+      "Discuss both sides of this argument."
+    ],
+    question: "Some people believe that children should be taught how to manage money at school, while others think this should be the responsibility of parents. Discuss both views and give your own opinion.",
+    focus: "必须讨论双方观点，并且明确表达自己的看法。不能只写自己支持的一方。",
+    stances: [],
+    structure: [
+      { part: "Introduction", content: "改写题目 + 简要说明自己的立场" },
+      { part: "Body 1", content: "解释观点 A，分析原因及好处（学校教授理财）" },
+      { part: "Body 2", content: "解释观点 B + 表明自己更支持哪一方（家长实践引导 + 个人观点段）" },
+      { part: "Conclusion", content: "总结双方观点及个人立场" }
+    ],
+    expressions: [
+      "On the one hand, ...",
+      "Those who support this view argue that...",
+      "One reason for this is that...",
+      "On the other hand, ...",
+      "From my perspective, ...",
+      "Although both arguments have their merits, I believe that..."
+    ],
+    note: "Discuss both views 不等于只介绍双方观点。题目要求 give your own opinion 时，必须清楚表达个人立场。",
+    outline: [
+      "Body 1：学校可以系统地教授理财知识 → 所有学生都能获得基本的金融教育。",
+      "Body 2：家长可以通过日常生活培养孩子的理财习惯 → 零花钱管理提供实践机会。",
+      "个人观点：学校负责理论知识，家长负责日常实践，双方合作效果更好。"
+    ],
+    paragraphs: [
+      {
+        id: "dis-p1",
+        order: 1,
+        role: "引言段（双观点 + 个人立场）",
+        text: "People have different opinions about whether children should learn how to manage money at school or at home. While some believe that schools should provide financial education, others think parents should take responsibility for teaching these skills. In my opinion, both schools and parents should play an important role."
+      },
+      {
+        id: "dis-p2",
+        order: 2,
+        role: "主体段 1（观点 A：学校教育）",
+        text: "On the one hand, schools are suitable places for children to learn basic financial knowledge. Teachers can explain how to make a budget, save money and avoid unnecessary spending. Since all children attend school, this can ensure that they have access to similar learning opportunities, regardless of their family backgrounds. In addition, teachers can use classroom activities and real-life examples to help students understand how to manage their money."
+      },
+      {
+        id: "dis-p3",
+        order: 3,
+        role: "主体段 2（观点 B：家庭实践）",
+        text: "On the other hand, parents also have an important role because children can learn many useful skills from daily family life. For example, parents can give their children a small amount of pocket money and encourage them to decide how to spend it. If children spend all their money too quickly, they may gradually understand the importance of saving. Such practical experience can be more effective than simply learning financial knowledge from textbooks."
+      },
+      {
+        id: "dis-p4",
+        order: 4,
+        role: "独立个人观点段（双角色整合）",
+        text: "From my perspective, schools should teach children basic financial concepts, while parents should help them put these ideas into practice. In this way, children can receive both theoretical knowledge and practical experience."
+      },
+      {
+        id: "dis-p5",
+        order: 5,
+        role: "结尾段（总结双边与立场）",
+        text: "In conclusion, although schools and parents have different responsibilities, both are necessary to help children develop good money management skills."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "3. Advantages and Disadvantages Essay（利弊分析类）",
+    keywords: [
+      "What are the advantages and disadvantages?",
+      "Do the advantages outweigh the disadvantages?",
+      "Is this a positive or negative development?"
+    ],
+    question: "More and more people are choosing to work from home rather than in an office. What are the advantages and disadvantages of this development?",
+    focus: "首先区分题目是否要求权衡利弊。",
+    stances: [
+      { label: "情况 A：What are the advantages and disadvantages?", desc: "只需要分别分析优点和缺点，不一定需要明确判断哪一方更重要。" },
+      { label: "情况 B：Do the advantages outweigh the disadvantages?", desc: "必须明确判断优点是否大于缺点，并且在全文保持一致的立场。" },
+      { label: "情况 C：Is this a positive or negative development?", desc: "本质上属于观点类，需要判断整体发展趋势是积极还是消极。" }
+    ],
+    structure: [
+      { part: "Introduction", content: "改写题目 + 概括总体看法（如有要求）" },
+      { part: "Body 1", content: "Advantages（优点 1 + 优点 2 因果展开）" },
+      { part: "Body 2", content: "Disadvantages（缺点 1 + 缺点 2 因果展开）" },
+      { part: "Conclusion", content: "总结利弊 / 重申权衡结果" }
+    ],
+    expressions: [
+      "One major advantage is that...",
+      "Another benefit is...",
+      "This allows people to...",
+      "However, this development also has some drawbacks.",
+      "One potential disadvantage is that...",
+      "The benefits outweigh the drawbacks.",
+      "Despite these disadvantages, I believe that..."
+    ],
+    note: "如果题目要求 outweigh，不能仅仅罗列优缺点，而要解释为什么其中一方更重要。",
+    outline: [
+      "Advantage 1：不需要通勤 → 节省时间 → 有更多时间陪伴家人。",
+      "Advantage 2：企业减少办公场地支出 → 降低运营成本。",
+      "Disadvantage 1：缺乏面对面交流 → 沟通效率可能下降。",
+      "Disadvantage 2：工作与生活界限模糊 → 增加压力。"
+    ],
+    paragraphs: [
+      {
+        id: "adv-p1",
+        order: 1,
+        role: "引言段（背景 + 利弊并存）",
+        text: "Working from home has become increasingly popular in recent years, especially with the development of modern technology. Although this way of working offers several benefits, it also has some disadvantages."
+      },
+      {
+        id: "adv-p2",
+        order: 2,
+        role: "主体段 1（Advantages 两大优点）",
+        text: "One major advantage of working from home is that it saves people a considerable amount of time. Employees do not need to travel to their workplaces every day, which means they can avoid traffic jams and spend more time with their families. This can also help people achieve a better work-life balance. Another benefit is that companies may save money because they do not need to provide large office spaces or other facilities for all their employees."
+      },
+      {
+        id: "adv-p3",
+        order: 3,
+        role: "主体段 2（Disadvantages 两大缺点）",
+        text: "However, working from home also has some drawbacks. Firstly, employees may find it difficult to communicate with their colleagues. In an office, people can discuss problems face to face and share ideas easily. However, when working remotely, communication often depends on emails or online meetings, which may take more time. Secondly, some people may find it difficult to separate their work from their personal lives. For example, they may continue working after normal working hours because their home is also their workplace. This could lead to stress and affect their health."
+      },
+      {
+        id: "adv-p4",
+        order: 4,
+        role: "结尾段（总结利弊）",
+        text: "In conclusion, working from home can save time and reduce costs, but it may also cause communication problems and make it harder for employees to maintain a healthy work-life balance. Therefore, people should consider both sides before choosing this working arrangement."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "4. Problems and Solutions Essay（问题与解决方案类）",
+    keywords: [
+      "What problems does this cause?",
+      "What measures can be taken to solve this problem?",
+      "What are the causes of this problem, and what solutions can you suggest?",
+      "What problems may arise, and how can they be addressed?"
+    ],
+    question: "In many cities, traffic congestion has become a serious problem. What are the main causes of this problem, and what measures can be taken to solve it?",
+    focus: "区分题目究竟要求分析原因、问题、解决方案，还是其中的两项或多项。",
+    stances: [],
+    structure: [
+      { part: "Introduction", content: "改写题目 + 引出问题" },
+      { part: "Body 1", content: "分析原因 / 具体问题（Cause 1 + Cause 2）" },
+      { part: "Body 2", content: "提出对应解决方案（Solution 1 + Solution 2）" },
+      { part: "Conclusion", content: "总结问题及解决措施" }
+    ],
+    expressions: [
+      "One of the main causes is...",
+      "This problem is largely due to...",
+      "A major consequence is that...",
+      "To address this issue, governments should...",
+      "One effective measure would be to...",
+      "This could be achieved by...",
+      "It is essential to take action to..."
+    ],
+    note: "解决方案要与前面提出的问题相对应，避免提出过于空泛的建议。例如：原因 Too many people rely on private cars → 解决方案 Governments should improve public transport and encourage people to use buses and trains.",
+    outline: [
+      "Cause 1：生活水平提高 → 私家车数量增加 → 道路资源不足。",
+      "Cause 2：公共交通不够便利 → 人们更愿意开车。",
+      "Solution 1：改善公交和地铁系统 → 提高公共交通吸引力。",
+      "Solution 2：建设自行车道和步行区域 → 鼓励绿色出行。"
+    ],
+    paragraphs: [
+      {
+        id: "ps-p1",
+        order: 1,
+        role: "引言段（现状 + 引出成因与对策）",
+        text: "Traffic congestion has become a serious issue in many cities around the world. It causes delays and makes daily travel stressful for many people. There are several reasons for this problem, but governments and individuals can take measures to improve the situation."
+      },
+      {
+        id: "ps-p2",
+        order: 2,
+        role: "主体段 1（Causes 两大原因）",
+        text: "One major cause of traffic congestion is the increasing number of private cars. As people's living standards improve, more families can afford to buy their own vehicles. However, the number of roads and parking spaces cannot always keep up with this growth. As a result, too many cars are using the same roads, especially during rush hours. Another reason is that public transport in some cities is not convenient enough. People may prefer driving their own cars if buses are crowded or do not arrive on time."
+      },
+      {
+        id: "ps-p3",
+        order: 3,
+        role: "主体段 2（Solutions 对应对策）",
+        text: "There are several ways to address this problem. Firstly, governments should invest more money in public transport, such as buses and underground railway systems. If public transport is cheap, comfortable and reliable, more people will be willing to use it instead of driving. Secondly, governments could encourage people to cycle or walk for short journeys by building more cycle lanes and pedestrian areas. This would reduce the number of cars on the roads and also benefit people's health."
+      },
+      {
+        id: "ps-p4",
+        order: 4,
+        role: "结尾段（总结原因与方案）",
+        text: "In conclusion, traffic congestion is mainly caused by the growing number of private cars and inadequate public transport. Improving public transportation and encouraging greener ways of travelling are effective measures to tackle this problem."
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "5. Two-part Questions / Direct Questions（双问题 / 具体问题类）",
+    keywords: [
+      "Why is this the case?",
+      "What are the reasons for this?",
+      "Is this a positive or negative trend?",
+      "What effects does this have?",
+      "How can this problem be addressed?"
+    ],
+    question: "Nowadays, many young people prefer to spend their free time watching online videos rather than reading books. Why is this happening? Is this a positive or negative development?",
+    focus: "题目通常包含两个独立的问题，两个问题都必须回答，不能顾此失彼。",
+    stances: [],
+    structure: [
+      { part: "Introduction", content: "改写题目 + 简要回应两个问题" },
+      { part: "Body 1", content: "回答第一个问题：原因（Why 1 + Why 2）" },
+      { part: "Body 2", content: "回答第二个问题：影响 / 个人判断（Negative 1 + Negative 2）" },
+      { part: "Conclusion", content: "总结两个问题的答案" }
+    ],
+    expressions: [
+      "There are several reasons for this trend.",
+      "One possible explanation is that...",
+      "Another contributing factor is...",
+      "This trend can have both positive and negative effects.",
+      "From my perspective, this is largely a negative development because...",
+      "Overall, I believe that..."
+    ],
+    note: "先划出题目中的所有问句，确保每个问题都有对应的论证段落。",
+    outline: [
+      "Why 1：网络视频方便快捷 → 不需要长时间阅读 → 更容易获得即时娱乐。",
+      "Why 2：平台根据兴趣推荐内容 → 容易持续观看。",
+      "Negative 1：减少阅读 → 影响词汇积累和深度理解能力。",
+      "Negative 2：部分视频信息不准确 → 浪费时间，无法有效获取知识。"
+    ],
+    paragraphs: [
+      {
+        id: "tp-p1",
+        order: 1,
+        role: "引言段（改写背景 + 回应两个问题）",
+        text: "Nowadays, an increasing number of young people spend their free time watching online videos instead of reading books. There are several reasons for this change, and I believe it is generally a negative development."
+      },
+      {
+        id: "tp-p2",
+        order: 2,
+        role: "主体段 1（回答第一问：Why 原因）",
+        text: "One important reason is that online videos provide quick and convenient entertainment. Young people can watch videos about almost any topic on their smartphones without spending much time searching for information. In addition, many videos are short, interesting and easy to understand. By contrast, reading a book usually requires more time and concentration. Another reason is that social media platforms often recommend videos based on users' interests, which makes it difficult for young people to stop watching them."
+      },
+      {
+        id: "tp-p3",
+        order: 3,
+        role: "主体段 2（回答第二问：Positive/Negative 判断）",
+        text: "In my opinion, this trend has more disadvantages than advantages. Firstly, spending too much time watching online videos may reduce young people's reading habits and their ability to concentrate for long periods. Reading books helps people develop their vocabulary, improve their language skills and understand complex ideas. Secondly, some online videos contain inaccurate information or meaningless content. If young people spend most of their free time watching such videos, they may waste valuable time instead of developing useful knowledge and skills."
+      },
+      {
+        id: "tp-p4",
+        order: 4,
+        role: "结尾段（总结两个问题的答案）",
+        text: "In conclusion, online videos are popular because they are convenient and entertaining. However, I believe that spending too much time on them is a negative development, as it may affect young people's reading habits and ability to concentrate."
+      }
+    ]
+  }
+];
+
+const IDEAS_BANK = [
+  {
+    id: "edu",
+    name: "1. Education 教育",
+    topics: [
+      "Online learning vs. traditional classroom learning",
+      "University education and vocational education",
+      "Free university education",
+      "Practical skills vs. academic knowledge",
+      "Homework and exams",
+      "The role of parents and teachers",
+      "Financial education for children"
+    ],
+    ideas: [
+      { point: "Online learning 的优点", chain: ["灵活性高", "不受地理位置限制", "学生可以按照自己的节奏学习"] },
+      { point: "Online learning 的缺点", chain: ["缺乏面对面互动", "自律性较差的学生容易分心", "学习效果可能下降"] },
+      { point: "大学教育的价值", chain: ["获得专业知识和学历", "提高就业竞争力", "获得更多职业机会"] },
+      { point: "职业教育的价值", chain: ["培养实用技能", "满足劳动力市场需求", "缓解技能型人才短缺"] },
+      { point: "考试的作用", chain: ["客观评估学习成果", "发现知识薄弱点", "帮助教师调整教学"] },
+      { point: "家庭教育的重要性", chain: ["家长陪伴和引导", "培养责任感、自律性及价值观"] },
+      { point: "知识传授 vs. 综合素养", chain: ["学校擅长系统教学与规则培养", "家庭贴近习惯与价值观塑造", "两者互补而非零和"] }
+    ],
+    vocab: ["academic performance", "practical skills", "critical thinking", "lifelong learning", "educational opportunities", "equal access to education", "self-discipline"]
+  },
+  {
+    id: "tech",
+    name: "2. Technology & AI 科技与人工智能",
+    topics: [
+      "Artificial intelligence and employment",
+      "Social media and communication",
+      "Smartphones and children's development",
+      "Technology in education",
+      "Online shopping",
+      "Privacy and personal information"
+    ],
+    ideas: [
+      { point: "AI 提高工作效率", chain: ["自动完成重复性任务", "节省时间和人力", "提高生产效率"] },
+      { point: "AI 带来失业风险", chain: ["机器取代部分岗位", "低技能劳动者面临失业", "加剧就业压力"] },
+      { point: "科技促进教育", chain: ["提供丰富学习资源", "个性化学习", "提高学习效率"] },
+      { point: "社交媒体的优点", chain: ["打破地理限制", "方便交流", "维持远距离关系"] },
+      { point: "社交媒体的缺点", chain: ["过度使用", "减少面对面交流", "影响真实社交能力"] },
+      { point: "隐私风险", chain: ["收集个人数据", "信息泄露或滥用", "影响个人安全"] },
+      { point: "效率与便利 vs. 技能退化", chain: ["智能工具降低重复劳动成本", "过度依赖导致基础能力弱化或注意力分散"] }
+    ],
+    vocab: ["artificial intelligence", "automation", "digital literacy", "productivity", "efficiency", "personal privacy", "data security", "screen time"]
+  },
+  {
+    id: "env",
+    name: "3. Environment 环境",
+    topics: [
+      "Climate change",
+      "Air pollution",
+      "Plastic waste",
+      "Renewable energy",
+      "Public transport",
+      "Individual responsibility vs. government responsibility"
+    ],
+    ideas: [
+      { point: "发展公共交通", chain: ["减少私家车使用", "降低交通拥堵", "减少尾气排放"] },
+      { point: "使用可再生能源", chain: ["减少对化石燃料的依赖", "降低碳排放", "保护环境"] },
+      { point: "减少塑料使用", chain: ["减少塑料垃圾", "降低对海洋生物的危害", "保护生态系统"] },
+      { point: "政府应承担主要责任", chain: ["制定法律法规", "对污染企业进行监管", "推动大规模环境治理"] },
+      { point: "个人也有责任", chain: ["节约能源、垃圾分类、绿色出行", "形成环保习惯", "减少资源浪费"] },
+      { point: "经济发展 vs. 环境保护", chain: ["短期工业扩张带来污染", "长期环境恶化反噬经济与公共健康"] }
+    ],
+    vocab: ["carbon emissions", "renewable energy", "fossil fuels", "environmental protection", "sustainable development", "natural resources", "biodiversity"]
+  },
+  {
+    id: "work",
+    name: "4. Work & Employment 工作与就业",
+    topics: [
+      "Working from home",
+      "Job satisfaction vs. high salary",
+      "Work-life balance",
+      "Job security",
+      "Changing careers",
+      "Automation and unemployment"
+    ],
+    ideas: [
+      { point: "远程办公的优点", chain: ["节省通勤时间", "提高灵活性", "改善工作与生活的平衡"] },
+      { point: "远程办公的缺点", chain: ["缺乏团队交流", "工作与生活界限模糊", "可能导致孤独感或过劳"] },
+      { point: "高薪的重要性", chain: ["满足生活需求", "减轻经济压力", "提高生活质量"] },
+      { point: "工作满意度的重要性", chain: ["增强工作动力", "提高工作投入度", "改善长期职业发展"] },
+      { point: "终身学习的重要性", chain: ["更新专业技能", "适应技术变化", "提高就业竞争力"] },
+      { point: "跳槽/转行 vs. 长期深耕", chain: ["频繁变动拓宽视野寻找契合度", "长期深耕建立专业壁垒"] }
+    ],
+    vocab: ["job satisfaction", "career development", "job security", "work-life balance", "professional skills", "employment opportunities", "financial stability"]
+  },
+  {
+    id: "gov",
+    name: "5. Government & Society 政府与社会",
+    topics: [
+      "Government spending priorities",
+      "Public services",
+      "Free healthcare and education",
+      "Public facilities",
+      "Individual freedom vs. government control",
+      "The gap between rich and poor"
+    ],
+    ideas: [
+      { point: "投资公共教育", chain: ["提高全民教育水平", "改善就业机会", "促进社会公平"] },
+      { point: "投资医疗系统", chain: ["提高医疗服务可及性", "预防和治疗疾病", "改善公众健康"] },
+      { point: "投资基础设施", chain: ["改善交通和公共设施", "促进商业活动", "带动经济发展"] },
+      { point: "缩小贫富差距", chain: ["提供社会保障", "改善弱势群体生活", "维护社会稳定"] },
+      { point: "过度政府干预的弊端", chain: ["限制个人选择", "降低自主性", "可能影响创新和自由"] },
+      { point: "城市化与城乡差距", chain: ["大城市聚集就业医疗资源", "带来住房交通压力，乡村面临人才流失"] }
+    ],
+    vocab: ["public services", "government funding", "social equality", "economic growth", "living standards", "vulnerable groups", "social welfare"]
+  },
+  {
+    id: "health",
+    name: "6. Health & Lifestyle 健康与生活方式",
+    topics: [
+      "Healthy eating",
+      "Physical exercise",
+      "Fast food",
+      "Children's health",
+      "Mental health",
+      "Government's role in public health"
+    ],
+    ideas: [
+      { point: "规律运动", chain: ["增强身体素质", "降低慢性疾病风险", "改善身心健康"] },
+      { point: "不健康饮食", chain: ["高糖、高脂肪摄入", "肥胖及相关疾病风险上升"] },
+      { point: "政府健康宣传", chain: ["提高公众健康意识", "鼓励健康生活方式", "减轻公共医疗负担"] },
+      { point: "儿童户外活动", chain: ["减少屏幕时间", "增加体育锻炼", "促进身体和社交能力发展"] },
+      { point: "工作压力", chain: ["长时间工作", "缺乏休息", "影响心理健康和工作效率"] }
+    ],
+    vocab: ["physical health", "mental well-being", "sedentary lifestyle", "balanced diet", "chronic diseases", "public health", "stress management"]
+  },
+  {
+    id: "crime",
+    name: "7. Crime & Punishment 犯罪与惩罚",
+    topics: [
+      "Prison vs. rehabilitation",
+      "Juvenile crime",
+      "The causes of crime",
+      "Stricter punishments",
+      "Education and crime prevention"
+    ],
+    ideas: [
+      { point: "严厉惩罚", chain: ["提高违法成本", "产生威慑作用", "减少潜在犯罪"] },
+      { point: "教育和改造", chain: ["帮助罪犯掌握技能", "改善就业前景", "降低再次犯罪风险"] },
+      { point: "青少年犯罪的原因", chain: ["家庭教育缺失、同伴压力、贫困", "缺乏正确引导", "容易走上犯罪道路"] },
+      { point: "预防犯罪", chain: ["改善教育和就业机会", "提供社区支持", "从根源减少犯罪"] }
+    ],
+    vocab: ["crime prevention", "rehabilitation", "repeat offenders", "law enforcement", "juvenile delinquency", "deterrent effect"]
+  },
+  {
+    id: "culture",
+    name: "8. Globalisation & Culture 全球化与文化",
+    topics: [
+      "Globalisation and local cultures",
+      "International travel",
+      "Learning foreign languages",
+      "Cultural diversity",
+      "International cooperation"
+    ],
+    ideas: [
+      { point: "全球化的优点", chain: ["促进国际贸易", "创造就业机会", "推动经济发展"] },
+      { point: "文化交流的优点", chain: ["了解不同文化", "增强包容性", "减少文化偏见"] },
+      { point: "全球化的缺点", chain: ["外来文化影响本土传统", "年轻人可能逐渐忽视传统文化"] },
+      { point: "学习外语的价值", chain: ["促进跨文化交流", "拓展就业机会", "增强国际竞争力"] },
+      { point: "保护传统文化", chain: ["传承历史和文化身份", "增强社区凝聚力", "保持文化多样性"] },
+      { point: "消费主义与物质追求", chain: ["现代广告引发冲动消费与攀比", "促使人们重新思考真正有价值的生活"] }
+    ],
+    vocab: ["cultural diversity", "cultural identity", "traditional values", "cross-cultural communication", "international cooperation", "cultural heritage"]
+  }
+];
+
+const CAUSAL_EXPRESSIONS = [
+  { func: "导致", expr: "lead to / result in / contribute to" },
+  { func: "由于", expr: "due to / owing to / as a result of" },
+  { func: "因此", expr: "therefore / consequently / as a result" },
+  { func: "使某人能够", expr: "enable sb. to do sth." },
+  { func: "鼓励某人做", expr: "encourage sb. to do sth." },
+  { func: "阻止某人做", expr: "prevent sb. from doing sth." },
+  { func: "提高", expr: "improve / enhance / boost" },
+  { func: "降低", expr: "reduce / decrease / minimise" },
+  { func: "解决问题", expr: "address / tackle / deal with an issue" },
+  { func: "发挥重要作用", expr: "play a crucial role in" }
+];
+
+const CONTRAST_EXPRESSIONS = [
+  "While it is true that..., ...",
+  "Although this approach has certain benefits, ...",
+  "Compared with..., ...",
+  "On the contrary, ...",
+  "Nevertheless, ...",
+  "Despite the potential drawbacks, ...",
+  "This does not necessarily mean that..."
+];
+
+const GOV_EXPRESSIONS = [
+  "Governments should allocate more funding to...",
+  "The government is responsible for providing...",
+  "Stricter regulations should be introduced to...",
+  "Public awareness campaigns can encourage people to...",
+  "Governments can offer financial incentives to...",
+  "It is essential for policymakers to..."
+];
+
+const HEDGING_PAIRS = [
+  { bad: "Everyone believes that...", good: "Many people believe that..." },
+  { bad: "This will solve all problems.", good: "This could help address some of these problems." },
+  { bad: "Technology is always beneficial.", good: "Technology can bring significant benefits." },
+  { bad: "All young people...", good: "Many young people..." },
+  { bad: "The government must...", good: "The government should consider..." }
+];
+
+const CHECKLIST_DATA = [
+  {
+    category: "1. 审题维度（Task Response）",
+    color: "navy",
+    items: [
+      "是否准确判断题型？（观点 / 讨论 / 利弊 / 问题对策 / 双问）",
+      "是否回应题目中的每一个问题？（尤其是双问类与利弊权重）",
+      "是否明确表达自己的立场？",
+      "是否避免偏题（紧扣题干限定词）？"
+    ]
+  },
+  {
+    category: "2. 结构维度（Coherence & Cohesion）",
+    color: "teal",
+    items: [
+      "Introduction 是否包含背景改写和中心观点？",
+      "每个主体段是否有明确的中心句（Topic Sentence）？",
+      "是否对观点进行了充分解释（Point → Explanation → Result）？",
+      "Conclusion 是否与全文立场一致，没有结尾突然变卦？"
+    ]
+  },
+  {
+    category: "3. 语言维度（Grammar & Vocabulary）",
+    color: "amber",
+    items: [
+      "是否注意主谓一致？（单数主语动词加 -s）",
+      "是否检查单复数？（可数名词复数不漏 -s）",
+      "是否检查时态？（一般现在时为主，背景趋势可用现在完成时）",
+      "是否注意可数与不可数名词？（如 advice, knowledge, information）",
+      "是否避免过度使用复杂句导致语法错误？",
+      "是否使用了恰当的连接词？（避免机械堆砌）"
+    ]
+  }
+];
+
+// =========================================================================
+// STATE MANAGEMENT
+// =========================================================================
+
+const state = {
+  activeMainTab: "tab1",
+  activeEssayType: 0,
+  completedDrills: [false, false, false, false, false],
+  timers: {
+    0: { seconds: 300, interval: null, running: false },
+    1: { seconds: 300, interval: null, running: false },
+    2: { seconds: 300, interval: null, running: false },
+    3: { seconds: 300, interval: null, running: false },
+    4: { seconds: 300, interval: null, running: false }
+  },
+  // Drill 1: Opinion Essay (Shuffled paragraph order + role matching)
+  drill1Order: [2, 4, 0, 1, 3], // indices into ESSAY_TYPES[0].paragraphs
+  drill1Roles: ["", "", "", "", ""],
+  // Drill 2: Discussion Essay (Signpost cloze + stance locator)
+  drill2Blanks: ["", "", "", "", ""],
+  drill2StanceLocs: new Set(),
+  // Drill 3: Adv/Disadv (Prompt type quiz + sentence sorting)
+  drill3Quiz: "",
+  drill3Sentences: ["", "", "", ""],
+  // Drill 4: Problems & Solutions (Cause-Solution matching + sentence role identification)
+  drill4Sol1: "",
+  drill4Sol2: "",
+  drill4Roles: ["", "", ""],
+  // Drill 5: Two-part Questions (Prompt question highlight + skeleton slots)
+  drill5SelectedQs: new Set(),
+  drill5Slots: ["", "", "", ""],
+  // Tab 2: Ideas Bank
+  selectedTopicFilter: "all",
+  // Tab 3: PEEL stepper
+  peelStep: 1,
+  // Tab 4: Checklist & 40-min Exam Timer
+  checkedItems: new Set(),
+  examSeconds: 2400,
+  examInterval: null,
+  examRunning: false
+};
+
+// =========================================================================
+// UTILITY FUNCTIONS
+// =========================================================================
+
+function copyText(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+    showToast("已复制: " + (text.length > 36 ? text.slice(0, 36) + "..." : text));
+  } catch (e) {
+    showToast("复制失败，请手动选择复制");
+  }
+  document.body.removeChild(textarea);
+}
+
+let toastTimeout = null;
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toast-msg");
+  toastMsg.textContent = msg;
+  toast.classList.remove("hidden");
+  toast.classList.add("flex");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.add("hidden");
+    toast.classList.remove("flex");
+  }, 2200);
+}
+
+function markDrillComplete(typeIdx) {
+  if (!state.completedDrills[typeIdx]) {
+    state.completedDrills[typeIdx] = true;
+    const badge = document.getElementById(`badge-done-${typeIdx}`);
+    if (badge) badge.classList.remove("hidden");
+    const doneCount = state.completedDrills.filter(Boolean).length;
+    const pct = Math.round((doneCount / 5) * 100);
+    document.getElementById("global-score-count").textContent = doneCount;
+    document.getElementById("global-progress-bar").style.width = pct + "%";
+    document.getElementById("global-progress-pct").textContent = pct + "%";
+  }
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function toggleDrillTimer(typeIdx) {
+  const t = state.timers[typeIdx];
+  const btn = document.getElementById(`timer-btn-${typeIdx}`);
+  const disp = document.getElementById(`timer-disp-${typeIdx}`);
+  if (t.running) {
+    clearInterval(t.interval);
+    t.running = false;
+    btn.textContent = "继续计时";
+  } else {
+    t.running = true;
+    btn.textContent = "暂停";
+    t.interval = setInterval(() => {
+      if (t.seconds > 0) {
+        t.seconds--;
+        disp.textContent = formatTime(t.seconds);
+        if (t.seconds <= 60) {
+          disp.classList.add("text-amber-600");
+        }
+      } else {
+        clearInterval(t.interval);
+        t.running = false;
+        btn.textContent = "时间到";
+        showToast("5 分钟微练习计时结束！请提交查看解析。");
+      }
+    }, 1000);
+  }
+}
+
+function resetDrillTimer(typeIdx) {
+  const t = state.timers[typeIdx];
+  clearInterval(t.interval);
+  t.running = false;
+  t.seconds = 300;
+  const btn = document.getElementById(`timer-btn-${typeIdx}`);
+  const disp = document.getElementById(`timer-disp-${typeIdx}`);
+  if (btn) btn.textContent = "开始 5:00 计时";
+  if (disp) {
+    disp.textContent = "05:00";
+    disp.classList.remove("text-amber-600");
+  }
+}
+
+// =========================================================================
+// TAB NAVIGATION
+// =========================================================================
+
+function switchMainTab(tabId) {
+  state.activeMainTab = tabId;
+  document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+
+  document.querySelectorAll(".main-tab-btn").forEach(btn => {
+    btn.classList.remove("active", "border-amber-400", "text-white", "font-semibold");
+    btn.classList.add("border-transparent", "text-navy-200", "font-medium");
+    const badge = btn.querySelector("span:first-child");
+    if (badge) {
+      badge.classList.remove("bg-amber-500", "text-navy-900");
+      badge.classList.add("bg-navy-600", "text-white");
+    }
+  });
+
+  const activeBtn = document.getElementById(`btn-${tabId}`);
+  activeBtn.classList.add("active", "border-amber-400", "text-white", "font-semibold");
+  activeBtn.classList.remove("border-transparent", "text-navy-200", "font-medium");
+  const activeBadge = activeBtn.querySelector("span:first-child");
+  if (activeBadge) {
+    activeBadge.classList.add("bg-amber-500", "text-navy-900");
+    activeBadge.classList.remove("bg-navy-600", "text-white");
+  }
+}
+
+function switchEssayType(idx) {
+  state.activeEssayType = idx;
+  document.querySelectorAll(".etype-btn").forEach((btn, i) => {
+    const label = btn.querySelector("div:first-child span:first-child");
+    if (i === idx) {
+      btn.classList.remove("border", "border-slate-200", "bg-white");
+      btn.classList.add("border-2", "border-navy-700", "bg-navy-50");
+      label.classList.remove("text-slate-500");
+      label.classList.add("text-navy-700");
+    } else {
+      btn.classList.remove("border-2", "border-navy-700", "bg-navy-50");
+      btn.classList.add("border", "border-slate-200", "bg-white");
+      label.classList.remove("text-navy-700");
+      label.classList.add("text-slate-500");
+    }
+  });
+
+  document.querySelectorAll(".essay-subpanel").forEach((panel, i) => {
+    panel.classList.toggle("active", i === idx);
+  });
+}
+
+// =========================================================================
+// RENDER TAB 1: 5 ESSAY TYPES + INTERACTIVE MICRO-DRILLS
+// =========================================================================
+
+function renderAllEssayPanels() {
+  const container = document.getElementById("essay-panels-container");
+  container.innerHTML = ESSAY_TYPES.map((item, idx) => {
+    const stancesHtml = item.stances.length > 0 ? `
+      <div class="mt-4">
+        <div class="text-xs font-bold text-slate-800 mb-1.5">常见审题情况 / 立场选择：</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${item.stances.length} gap-2.5">
+          ${item.stances.map(s => `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-xs font-bold text-navy-700">${s.label}</div>
+              <div class="text-xs text-slate-600 mt-1">${s.desc}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    return `
+      <div id="essay-panel-${idx}" class="essay-subpanel ${idx === 0 ? "active" : ""} space-y-6">
+        <!-- Upper Part: Lecture & Structure Template -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-600">PART 1 · 题型精讲与结构模板</span>
+              <h2 class="text-lg sm:text-xl font-bold text-navy-800 mt-0.5">${item.title}</h2>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-navy-50 text-navy-700 text-xs font-semibold">
+              建议用时：40 分钟 · 260–290 词
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left Column: Keywords, Prompt & Focus -->
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-800 mb-1.5">常见题目关键词：</div>
+                <ul class="space-y-1 text-xs sm:text-sm text-slate-700 en-text bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                  ${item.keywords.map(k => `<li class="flex items-start gap-2"><span class="text-navy-700 font-bold">•</span><span>${k}</span></li>`).join("")}
+                </ul>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-slate-800 mb-1.5">典型例题（本讲义微练习材料）：</div>
+                <div class="rounded-xl bg-navy-50/70 border-l-4 border-navy-700 p-3.5 text-xs sm:text-sm text-slate-800 italic en-text leading-relaxed">
+                  ${item.question}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-slate-800 mb-1">审题重点：</div>
+                <p class="text-xs sm:text-sm text-slate-700">${item.focus}</p>
+                ${stancesHtml}
+              </div>
+
+              <div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3 text-xs sm:text-sm text-amber-900">
+                <strong>⚠️ 考场注意：</strong>${item.note}
+              </div>
+            </div>
+
+            <!-- Right Column: Recommended Structure Table & Useful Expressions -->
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-800 mb-1.5">推荐文章结构表：</div>
+                <div class="overflow-hidden rounded-xl border border-slate-200">
+                  <table class="w-full text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr class="bg-navy-700 text-white text-left">
+                        <th class="py-2 px-3 w-32">段落</th>
+                        <th class="py-2 px-3">写作核心任务</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      ${item.structure.map((row, rIdx) => `
+                        <tr class="${rIdx % 2 === 1 ? "bg-slate-50" : "bg-white"}">
+                          <td class="py-2 px-3 font-bold text-navy-800 en-text">${row.part}</td>
+                          <td class="py-2 px-3 text-slate-700">${row.content}</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold text-slate-800">常用功能表达（点击即可复制）：</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${item.expressions.map(exp => `
+                    <button onclick="copyText('${exp.replace(/'/g, "\\'")}')" class="group text-left px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-navy-700 text-slate-800 hover:text-white border border-slate-200 hover:border-navy-700 text-xs sm:text-sm en-text transition-colors flex items-center gap-1.5">
+                      <span>${exp}</span>
+                      <svg class="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Part: 5-Minute Interactive Micro-Drill based on Model Essay -->
+        <div class="bg-white rounded-2xl border-2 border-navy-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-1">
+                <span>⏱️ 5 分钟范文结构微练习</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${getDrillTitle(idx)}</h3>
+            </div>
+
+            <!-- 5:00 Timer Widget -->
+            <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 shrink-0">
+              <span id="timer-disp-${idx}" class="text-lg font-bold text-navy-800 en-text">05:00</span>
+              <button id="timer-btn-${idx}" onclick="toggleDrillTimer(${idx})" class="px-3 py-1.5 rounded-lg bg-navy-700 hover:bg-navy-800 text-white text-xs font-semibold transition-colors">
+                开始 5:00 计时
+              </button>
+              <button onclick="resetDrillTimer(${idx})" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs">
+                重置
+              </button>
+            </div>
+          </div>
+
+          <!-- Drill Body -->
+          <div id="drill-body-${idx}">
+            ${renderDrillContent(idx)}
+          </div>
+
+          <!-- Collapsible Full Model Essay & Outline Panel -->
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <button onclick="toggleFullEssay(${idx})" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-navy-50 hover:bg-navy-100/80 text-navy-800 font-semibold text-xs sm:text-sm transition-colors">
+              <span>📖 展开 / 收起完整参考范文与论证思路拆解</span>
+              <span id="essay-toggle-icon-${idx}" class="en-text text-xs">▼ 展开对照</span>
+            </button>
+            <div id="full-essay-box-${idx}" class="hidden mt-4 space-y-4">
+              <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4">
+                <div class="text-xs font-bold text-amber-900 mb-1.5">💡 范文核心论证思路链：</div>
+                <ul class="space-y-1 text-xs sm:text-sm text-amber-950">
+                  ${item.outline.map(line => `<li>• ${line}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="space-y-3">
+                ${item.paragraphs.map((p, pIdx) => `
+                  <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="px-2 py-0.5 rounded bg-navy-700 text-white text-xs font-semibold">Paragraph ${pIdx + 1} · ${p.role}</span>
+                      <button onclick="copyText('${p.text.replace(/'/g, "\\'")}')" class="text-xs text-navy-700 hover:underline">复制本段</button>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed en-text">${p.text}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleFullEssay(idx) {
+  const box = document.getElementById(`full-essay-box-${idx}`);
+  const icon = document.getElementById(`essay-toggle-icon-${idx}`);
+  const isHidden = box.classList.contains("hidden");
+  box.classList.toggle("hidden");
+  icon.textContent = isHidden ? "▲ 收起对照" : "▼ 展开对照";
+}
+
+function getDrillTitle(idx) {
+  const titles = [
+    "任务：乱序段落重组 + 段落结构功能标签配对（5段含让步段）",
+    "任务：衔接过渡路标句完形填空 + 作者个人观点位置定位",
+    "任务：审题变体快判 + 主体段句子因果链归类分拣",
+    "任务：“原因 ↔ 精准对策”配对（剔除空泛干扰项）+ 句内逻辑角色识别",
+    "任务：双问审题划重点 + 段落核心骨架槽位还原"
+  ];
+  return titles[idx];
+}
+
+function renderDrillContent(idx) {
+  if (idx === 0) return renderDrill1Html();
+  if (idx === 1) return renderDrill2Html();
+  if (idx === 2) return renderDrill3Html();
+  if (idx === 3) return renderDrill4Html();
+  if (idx === 4) return renderDrill5Html();
+  return "";
+}
+
+// -------------------------------------------------------------------------
+// DRILL 1: Opinion Essay (Reorder 5 paragraphs + Match functional role)
+// -------------------------------------------------------------------------
+function renderDrill1Html() {
+  const paras = ESSAY_TYPES[0].paragraphs;
+  const roleOptions = ["引言立意段", "核心论点1", "核心论点2", "让步转折段", "总结重申段"];
+  const letters = ["A", "B", "C", "D", "E"];
+
+  return `
+    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+      下方 5 个段落已被打乱。请使用 <strong>↑ / ↓ 按钮调整段落先后顺序</strong>（从第 1 段到第 5 段），并为每段选择对应的<strong>结构功能标签</strong>：
+    </p>
+    <div class="space-y-3" id="drill1-list">
+      ${state.drill1Order.map((pIdx, pos) => {
+        const p = paras[pIdx];
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-navy-700 text-white text-xs font-bold en-text">位置 ${pos + 1} · 片段 ${letters[pIdx]}</span>
+                <select onchange="updateDrill1Role(${pos}, this.value)" class="text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-800 focus:border-navy-700 focus:outline-none">
+                  <option value="">-- 选择本段结构功能 --</option>
+                  ${roleOptions.map(r => `<option value="${r}" ${state.drill1Roles[pos] === r ? "selected" : ""}>${r}</option>`).join("")}
+                </select>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed en-text">${p.text}</p>
+            </div>
+            <div class="flex md:flex-col items-center gap-1.5 shrink-0 self-end md:self-center">
+              <button onclick="moveDrill1(${pos}, -1)" ${pos === 0 ? "disabled" : ""} class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 text-xs font-bold text-slate-700">↑ 上移</button>
+              <button onclick="moveDrill1(${pos}, 1)" ${pos === 4 ? "disabled" : ""} class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 text-xs font-bold text-slate-700">↓ 下移</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <button onclick="checkDrill1()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+        提交批改并查看解析
+      </button>
+      <button onclick="resetDrill1()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">
+        重新打乱
+      </button>
+    </div>
+    <div id="drill1-feedback" class="hidden mt-4"></div>
+  `;
+}
+
+function moveDrill1(pos, dir) {
+  const target = pos + dir;
+  if (target < 0 || target > 4) return;
+  const tempOrder = state.drill1Order[pos];
+  state.drill1Order[pos] = state.drill1Order[target];
+  state.drill1Order[target] = tempOrder;
+
+  const tempRole = state.drill1Roles[pos];
+  state.drill1Roles[pos] = state.drill1Roles[target];
+  state.drill1Roles[target] = tempRole;
+
+  document.getElementById("drill-body-0").innerHTML = renderDrill1Html();
+}
+
+function updateDrill1Role(pos, val) {
+  state.drill1Roles[pos] = val;
+}
+
+function resetDrill1() {
+  state.drill1Order = [2, 4, 0, 1, 3];
+  state.drill1Roles = ["", "", "", "", ""];
+  document.getElementById("drill-body-0").innerHTML = renderDrill1Html();
+}
+
+function checkDrill1() {
+  const paras = ESSAY_TYPES[0].paragraphs;
+  let orderCorrect = 0;
+  let roleCorrect = 0;
+
+  state.drill1Order.forEach((pIdx, pos) => {
+    if (pIdx === pos) orderCorrect++;
+    if (state.drill1Roles[pos] === paras[pIdx].role) roleCorrect++;
+  });
+
+  const totalScore = orderCorrect + roleCorrect;
+  const fb = document.getElementById("drill1-feedback");
+  fb.classList.remove("hidden");
+
+  const isPass = totalScore >= 8;
+  if (isPass) markDrillComplete(0);
+
+  fb.innerHTML = `
+    <div class="rounded-xl p-4 border ${isPass ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"}">
+      <div class="font-bold text-sm mb-1">
+        批改结果：段落顺序正确 ${orderCorrect}/5，结构功能匹配正确 ${roleCorrect}/5（总分 ${totalScore}/10）
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mt-1">
+        <strong>标准逻辑解析：</strong><br>
+        1. <strong>引言立意段</strong>（<span class="en-text">It is often argued... I strongly agree...</span>）：改写大学免费话题并明确亮出完全同意立场。<br>
+        2. <strong>核心论点1</strong>（<span class="en-text">Firstly...</span>）：论证寒门学子获得公平学术机会。<br>
+        3. <strong>核心论点2</strong>（<span class="en-text">Secondly...</span>）：论证高素质劳动力推动社会医疗与经济发展。<br>
+        4. <strong>让步转折段</strong>（<span class="en-text">Admittedly... However...</span>）：承认政府财政压力，但重申教育投资的长期回报。<br>
+        5. <strong>总结重申段</strong>（<span class="en-text">In conclusion...</span>）：收束全文，重申立场与两大核心理由。
+      </p>
+    </div>
+  `;
+}
+
+// -------------------------------------------------------------------------
+// DRILL 2: Discussion Essay (Signpost Cloze + Stance Locator)
+// -------------------------------------------------------------------------
+function renderDrill2Html() {
+  const options = [
+    "While some believe that schools should provide financial education,",
+    "On the one hand,",
+    "On the other hand,",
+    "From my perspective,",
+    "In conclusion,"
+  ];
+
+  const selectBox = (blankIdx) => `
+    <select onchange="state.drill2Blanks[${blankIdx}] = this.value" class="inline-block my-1 rounded-lg border-2 border-navy-300 bg-navy-50 px-2.5 py-1 text-xs sm:text-sm font-semibold text-navy-900 en-text focus:border-navy-700 focus:outline-none max-w-full">
+      <option value="">[ 选择衔接路标词/句 (${blankIdx + 1}) ]</option>
+      ${options.map(opt => `<option value="${opt}" ${state.drill2Blanks[blankIdx] === opt ? "selected" : ""}>${opt}</option>`).join("")}
+    </select>
+  `;
+
+  const locChoices = [
+    { id: "p1", label: "第 1 段（引言段末尾明确给出双方兼顾立场）" },
+    { id: "p2", label: "第 2 段（仅客观解释学校教育的好处）" },
+    { id: "p3", label: "第 3 段（仅客观解释家庭实践的好处）" },
+    { id: "p4", label: "第 4 段（独立个人观点段，明确提出学校教理论+家长带实践）" },
+    { id: "p5", label: "第 5 段（结尾段重申双方不可或缺）" }
+  ];
+
+  return `
+    <div class="space-y-5">
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第一步：请选择最贴合段落结构功能的衔接路标词/句填入下方 5 个空位：</div>
+        <div class="space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed en-text bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <p><strong>[P1]</strong> People have different opinions about whether children should learn how to manage money at school or at home. ${selectBox(0)} others think parents should take responsibility for teaching these skills. In my opinion, both schools and parents should play an important role.</p>
+          <p><strong>[P2]</strong> ${selectBox(1)} schools are suitable places for children to learn basic financial knowledge. Teachers can explain how to make a budget, save money and avoid unnecessary spending...</p>
+          <p><strong>[P3]</strong> ${selectBox(2)} parents also have an important role because children can learn many useful skills from daily family life. For example, parents can give their children a small amount of pocket money...</p>
+          <p><strong>[P4]</strong> ${selectBox(3)} schools should teach children basic financial concepts, while parents should help them put these ideas into practice. In this way, children can receive both theoretical knowledge and practical experience.</p>
+          <p><strong>[P5]</strong> ${selectBox(4)} although schools and parents have different responsibilities, both are necessary to help children develop good money management skills.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第二步（立场定位）：在 Discussion Essay 中，作者的个人观点（Opinion）在本文哪些段落清晰出现？（多选）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${locChoices.map(c => `
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-xs sm:text-sm">
+              <input type="checkbox" onchange="toggleDrill2Loc('${c.id}')" ${state.drill2StanceLocs.has(c.id) ? "checked" : ""} class="w-4 h-4 rounded text-navy-700">
+              <span>${c.label}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+
+      <div>
+        <button onclick="checkDrill2()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          提交批改并查看解析
+        </button>
+      </div>
+      <div id="drill2-feedback" class="hidden"></div>
+    </div>
+  `;
+}
+
+function toggleDrill2Loc(id) {
+  if (state.drill2StanceLocs.has(id)) {
+    state.drill2StanceLocs.delete(id);
+  } else {
+    state.drill2StanceLocs.add(id);
+  }
+}
+
+function checkDrill2() {
+  const correctBlanks = [
+    "While some believe that schools should provide financial education,",
+    "On the one hand,",
+    "On the other hand,",
+    "From my perspective,",
+    "In conclusion,"
+  ];
+  let blankScore = 0;
+  state.drill2Blanks.forEach((val, i) => {
+    if (val === correctBlanks[i]) blankScore++;
+  });
+
+  const expectedLocs = ["p1", "p4", "p5"];
+  const isLocCorrect = expectedLocs.every(x => state.drill2StanceLocs.has(x)) && state.drill2StanceLocs.size === 3;
+
+  const fb = document.getElementById("drill2-feedback");
+  fb.classList.remove("hidden");
+
+  if (blankScore >= 4 && isLocCorrect) markDrillComplete(1);
+
+  fb.innerHTML = `
+    <div class="rounded-xl p-4 border ${blankScore === 5 && isLocCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"}">
+      <div class="font-bold text-sm mb-1">
+        批改结果：衔接路标词正确 ${blankScore}/5，个人立场定位 ${isLocCorrect ? "完全正确 ✓" : "有偏差（正确位置为 P1、P4、P5）"}
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mt-1">
+        <strong>结构要点解析：</strong><br>
+        • <strong>P1 引言段</strong>用 <span class="en-text">While some believe..., others think...</span> 引出双方，并用 <span class="en-text">In my opinion...</span> 预先亮明态度；<br>
+        • <strong>P2 与 P3</strong> 分别用 <span class="en-text">On the one hand</span> 与 <span class="en-text">On the other hand</span> 客观讨论学校与家庭各自的优势；<br>
+        • <strong>P4</strong> 用 <span class="en-text">From my perspective</span> 独立成段整合个人观点（理论+实践），<strong>P5</strong> 用 <span class="en-text">In conclusion</span> 呼应总结，确保 <span class="en-text">give your own opinion</span> 充分达标。
+      </p>
+    </div>
+  `;
+}
+
+// -------------------------------------------------------------------------
+// DRILL 3: Advantages & Disadvantages (Prompt Type Quiz + Sentence Sorting)
+// -------------------------------------------------------------------------
+function renderDrill3Html() {
+  const sentences = [
+    {
+      text: "Employees do not need to travel to their workplaces every day, which means they can avoid traffic jams and spend more time with their families.",
+      target: "Adv 1 因果链"
+    },
+    {
+      text: "Companies may save money because they do not need to provide large office spaces or other facilities for all their employees.",
+      target: "Adv 2 因果链"
+    },
+    {
+      text: "When working remotely, communication often depends on emails or online meetings, which may take more time.",
+      target: "Disadv 1 因果链"
+    },
+    {
+      text: "Some people may continue working after normal working hours because their home is also their workplace. This could lead to stress.",
+      target: "Disadv 2 因果链"
+    }
+  ];
+
+  const buckets = ["Adv 1 因果链", "Adv 2 因果链", "Disadv 1 因果链", "Disadv 2 因果链"];
+
+  return `
+    <div class="space-y-5">
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-bold text-slate-800 mb-2">第一步（审题变体快判）：本例题问的是 <span class="en-text text-navy-700">"What are the advantages and disadvantages of this development?"</span>，审题时应采取哪种策略？</div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="d3quiz" value="A" onchange="state.drill3Quiz = 'A'" ${state.drill3Quiz === "A" ? "checked" : ""}>
+            <span>A. 属于“情况 A”：分别客观分析优点和缺点即可，不一定需要强行判断哪一方更重要。</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="d3quiz" value="B" onchange="state.drill3Quiz = 'B'" ${state.drill3Quiz === "B" ? "checked" : ""}>
+            <span>B. 属于“情况 B（outweigh）”：必须重点论证优点大于缺点，否则直接跑题。</span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第二步（双论点并列结构分拣）：请将下方取自范文主体段的展开句归类到对应的分论点因果链：</div>
+        <div class="space-y-2.5">
+          ${sentences.map((s, i) => `
+            <div class="rounded-xl border border-slate-200 p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm text-slate-800 en-text flex-1">"${s.text}"</p>
+              <select onchange="state.drill3Sentences[${i}] = this.value" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-800 shrink-0 focus:border-navy-700 focus:outline-none">
+                <option value="">-- 选择所属因果链 --</option>
+                ${buckets.map(b => `<option value="${b}" ${state.drill3Sentences[i] === b ? "selected" : ""}>${b}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div>
+        <button onclick="checkDrill3()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          提交批改并查看解析
+        </button>
+      </div>
+      <div id="drill3-feedback" class="hidden"></div>
+    </div>
+  `;
+}
+
+function checkDrill3() {
+  const targets = ["Adv 1 因果链", "Adv 2 因果链", "Disadv 1 因果链", "Disadv 2 因果链"];
+  let sortCorrect = 0;
+  state.drill3Sentences.forEach((v, i) => {
+    if (v === targets[i]) sortCorrect++;
+  });
+  const quizCorrect = state.drill3Quiz === "A";
+
+  const fb = document.getElementById("drill3-feedback");
+  fb.classList.remove("hidden");
+
+  if (quizCorrect && sortCorrect >= 3) markDrillComplete(2);
+
+  fb.innerHTML = `
+    <div class="rounded-xl p-4 border ${quizCorrect && sortCorrect === 4 ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"}">
+      <div class="font-bold text-sm mb-1">
+        批改结果：审题变体判断 ${quizCorrect ? "正确 ✓" : "错误（应选 A）"}，句子因果链归类正确 ${sortCorrect}/4
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mt-1">
+        <strong>结构解析：</strong><br>
+        • 主体段 1 采用<strong>“双优点并列”</strong>：<span class="en-text">One major advantage...</span>（个人省通勤时间→陪家人）+ <span class="en-text">Another benefit...</span>（企业省办公场地租金）。<br>
+        • 主体段 2 采用<strong>“双缺点并列”</strong>：<span class="en-text">Firstly...</span>（缺少面对面沟通→效率降低）+ <span class="en-text">Secondly...</span>（工作生活界限模糊→下班继续工作导致压力）。
+      </p>
+    </div>
+  `;
+}
+
+// -------------------------------------------------------------------------
+// DRILL 4: Problems & Solutions (Cause-Solution Matching + Sentence Role)
+// -------------------------------------------------------------------------
+function renderDrill4Html() {
+  const solOptions = [
+    { val: "sol1", text: "Governments should invest more money in public transport (buses & underground) so it is cheap, comfortable and reliable." },
+    { val: "sol2", text: "Governments could encourage people to cycle or walk for short journeys by building more cycle lanes and pedestrian areas." },
+    { val: "distractor", text: "Governments should ban all citizens from buying private cars immediately and close all city roads. (空泛/极端干扰项)" }
+  ];
+
+  const bodySentences = [
+    {
+      text: "One major cause of traffic congestion is the increasing number of private cars.",
+      role: "Topic Sentence (中心句)"
+    },
+    {
+      text: "As people's living standards improve, more families can afford to buy their own vehicles. However, the number of roads and parking spaces cannot always keep up with this growth.",
+      role: "Explanation (原因解释)"
+    },
+    {
+      text: "As a result, too many cars are using the same roads, especially during rush hours.",
+      role: "Result (结果推导)"
+    }
+  ];
+
+  const roleChoices = ["Topic Sentence (中心句)", "Explanation (原因解释)", "Result (结果推导)"];
+
+  return `
+    <div class="space-y-5">
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第一步（“原因 ↔ 精准对策”配对）：为范文提出的两个原因匹配最精准、可落地的解决方案（注意剔除空泛极端干扰项）：</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div class="text-xs font-bold text-navy-700 mb-1">Cause 1（私家车激增 + 短途开车多）</div>
+            <p class="text-xs text-slate-600 mb-2">生活水平提高使私家车数量超出道路与停车位承载能力。</p>
+            <select onchange="state.drill4Sol1 = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 en-text">
+              <option value="">-- 选择对应精准对策 --</option>
+              ${solOptions.map(o => `<option value="${o.val}" ${state.drill4Sol1 === o.val ? "selected" : ""}>${o.text}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div class="text-xs font-bold text-navy-700 mb-1">Cause 2（公共交通不够便利）</div>
+            <p class="text-xs text-slate-600 mb-2">公交车拥挤或不准点，导致市民更倾向于自己开车。</p>
+            <select onchange="state.drill4Sol2 = this.value" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 en-text">
+              <option value="">-- 选择对应精准对策 --</option>
+              ${solOptions.map(o => `<option value="${o.val}" ${state.drill4Sol2 === o.val ? "selected" : ""}>${o.text}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第二步（句内逻辑角色识别）：判断范文 Body 1 前三句话各自的论证功能：</div>
+        <div class="space-y-2">
+          ${bodySentences.map((s, i) => `
+            <div class="rounded-xl border border-slate-200 p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm text-slate-800 en-text flex-1">${s.text}</p>
+              <select onchange="state.drill4Roles[${i}] = this.value" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-800 shrink-0">
+                <option value="">-- 识别逻辑角色 --</option>
+                ${roleChoices.map(rc => `<option value="${rc}" ${state.drill4Roles[i] === rc ? "selected" : ""}>${rc}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div>
+        <button onclick="checkDrill4()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          提交批改并查看解析
+        </button>
+      </div>
+      <div id="drill4-feedback" class="hidden"></div>
+    </div>
+  `;
+}
+
+function checkDrill4() {
+  const matchOk = state.drill4Sol1 === "sol2" && state.drill4Sol2 === "sol1";
+  const expectedRoles = ["Topic Sentence (中心句)", "Explanation (原因解释)", "Result (结果推导)"];
+  let roleScore = 0;
+  state.drill4Roles.forEach((r, i) => {
+    if (r === expectedRoles[i]) roleScore++;
+  });
+
+  const fb = document.getElementById("drill4-feedback");
+  fb.classList.remove("hidden");
+
+  if (matchOk && roleScore === 3) markDrillComplete(3);
+
+  fb.innerHTML = `
+    <div class="rounded-xl p-4 border ${matchOk && roleScore === 3 ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"}">
+      <div class="font-bold text-sm mb-1">
+        批改结果：原因-对策精准配对 ${matchOk ? "完全正确 ✓" : "需调整"}，句内逻辑角色识别 ${roleScore}/3
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mt-1">
+        <strong>解析：</strong><br>
+        • <strong>原因与对策一一呼应：</strong>针对“公交不便利”（Cause 2），对策是“投资改善公交与地铁使其便宜舒适准点”（Solution 1）；针对“私家车过多”（Cause 1），对策是“修建自行车道和步行区替代短途开车”（Solution 2），而“全面禁止买车”属于不切实际的空泛/极端建议。<br>
+        • <strong>句内逻辑：</strong>首句点题（Topic Sentence）→ 解释生活水平提高与道路滞后（Explanation）→ 用 <span class="en-text">As a result</span> 引出高峰期拥堵后果（Result）。
+      </p>
+    </div>
+  `;
+}
+
+// -------------------------------------------------------------------------
+// DRILL 5: Two-part Questions (Highlight 2 Questions + Skeleton Restoration)
+// -------------------------------------------------------------------------
+function renderDrill5Html() {
+  const promptParts = [
+    { id: "bg", text: "Nowadays, many young people prefer to spend their free time watching online videos rather than reading books.", isQ: false },
+    { id: "q1", text: "Why is this happening?", isQ: true },
+    { id: "q2", text: "Is this a positive or negative development?", isQ: true }
+  ];
+
+  const shuffledSkeletons = [
+    "主体段 2（回答第二问）：指出过度看视频削弱专注力与深度阅读能力，且部分视频内容不准确浪费时间（Negative 1 & 2）。",
+    "结尾段（双总结）：总结视频流行源于便捷有趣，但重申其对阅读习惯和专注力的负面影响。",
+    "引言段（双回应）：改写年轻人偏爱视频的现象，点明下文将分析原因并明确指出这是消极趋势。",
+    "主体段 1（回答第一问）：解释视频提供即时便捷娱乐（Why 1），且社交平台算法推荐让人难以停止（Why 2）。"
+  ];
+
+  const slotLabels = [
+    "Paragraph 1 · 引言段",
+    "Paragraph 2 · 主体段 1",
+    "Paragraph 3 · 主体段 2",
+    "Paragraph 4 · 结尾段"
+  ];
+
+  return `
+    <div class="space-y-5">
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第一步（双问审题划重点）：请点击选出下方题干中的<strong>两个独立问句</strong>（避开背景陈述句）：</div>
+        <div class="flex flex-wrap gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          ${promptParts.map(part => {
+            const selected = state.drill5SelectedQs.has(part.id);
+            return `
+              <button onclick="toggleDrill5Q('${part.id}')" class="text-left px-3 py-2 rounded-lg text-xs sm:text-sm en-text transition-all border ${selected ? "bg-amber-100 border-amber-500 text-amber-950 font-bold shadow-xs" : "bg-white border-slate-300 text-slate-700 hover:border-navy-600"}">
+                ${selected ? "🖍️ " : ""}${part.text}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold text-slate-800 mb-2">第二步（段落骨架还原）：请为以下 4 个段落槽位选择正确的核心主旨骨架：</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${slotLabels.map((lbl, i) => `
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <div class="text-xs font-bold text-navy-700 mb-1.5">${lbl}</div>
+              <select onchange="state.drill5Slots[${i}] = this.value" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs text-slate-800">
+                <option value="">-- 选择本段核心主旨 --</option>
+                ${shuffledSkeletons.map(sk => `<option value="${sk}" ${state.drill5Slots[i] === sk ? "selected" : ""}>${sk}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div>
+        <button onclick="checkDrill5()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          提交批改并查看解析
+        </button>
+      </div>
+      <div id="drill5-feedback" class="hidden"></div>
+    </div>
+  `;
+}
+
+function toggleDrill5Q(id) {
+  if (state.drill5SelectedQs.has(id)) {
+    state.drill5SelectedQs.delete(id);
+  } else {
+    state.drill5SelectedQs.add(id);
+  }
+  document.getElementById("drill-body-4").innerHTML = renderDrill5Html();
+}
+
+function checkDrill5() {
+  const qOk = state.drill5SelectedQs.has("q1") && state.drill5SelectedQs.has("q2") && !state.drill5SelectedQs.has("bg");
+  const expectedSlots = [
+    "引言段（双回应）：改写年轻人偏爱视频的现象，点明下文将分析原因并明确指出这是消极趋势。",
+    "主体段 1（回答第一问）：解释视频提供即时便捷娱乐（Why 1），且社交平台算法推荐让人难以停止（Why 2）。",
+    "主体段 2（回答第二问）：指出过度看视频削弱专注力与深度阅读能力，且部分视频内容不准确浪费时间（Negative 1 & 2）。",
+    "结尾段（双总结）：总结视频流行源于便捷有趣，但重申其对阅读习惯和专注力的负面影响。"
+  ];
+  let slotScore = 0;
+  state.drill5Slots.forEach((v, i) => {
+    if (v === expectedSlots[i]) slotScore++;
+  });
+
+  const fb = document.getElementById("drill5-feedback");
+  fb.classList.remove("hidden");
+
+  if (qOk && slotScore >= 3) markDrillComplete(4);
+
+  fb.innerHTML = `
+    <div class="rounded-xl p-4 border ${qOk && slotScore === 4 ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"}">
+      <div class="font-bold text-sm mb-1">
+        批改结果：双问句划取 ${qOk ? "准确 ✓" : "未准确选出两个问句"}，段落骨架还原 ${slotScore}/4
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mt-1">
+        <strong>解析：</strong>Two-part Questions 必须做到<strong>“两问全覆盖、一段答一问”</strong>：引言段同时回应两个问题；主体段 1 专注回答第一个问句（Why）；主体段 2 专注回答第二个问句（Positive/Negative）；结尾段同时总结两问答案，避免遗漏任何一问导致 Task Response 扣分。
+      </p>
+    </div>
+  `;
+}
+
+// =========================================================================
+// RENDER TAB 2: IDEAS BANK
+// =========================================================================
+
+function initIdeasBank() {
+  const filterBar = document.getElementById("topic-filters");
+  const allBtn = `<button onclick="setTopicFilter('all')" class="topic-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.selectedTopicFilter === "all" ? "bg-navy-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">全部 8 大话题</button>`;
+  const topicBtns = IDEAS_BANK.map(t => `
+    <button onclick="setTopicFilter('${t.id}')" class="topic-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.selectedTopicFilter === t.id ? "bg-navy-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">
+      ${t.name}
+    </button>
+  `).join("");
+  filterBar.innerHTML = allBtn + topicBtns;
+  renderIdeasBank();
+}
+
+function setTopicFilter(id) {
+  state.selectedTopicFilter = id;
+  initIdeasBank();
+}
+
+function renderIdeasBank() {
+  const query = (document.getElementById("ideas-search")?.value || "").trim().toLowerCase();
+  const container = document.getElementById("ideas-container");
+
+  const filtered = IDEAS_BANK.filter(cat => {
+    if (state.selectedTopicFilter !== "all" && cat.id !== state.selectedTopicFilter) return false;
+    if (!query) return true;
+    const blob = [
+      cat.name,
+      ...cat.topics,
+      ...cat.vocab,
+      ...cat.ideas.map(i => i.point + " " + i.chain.join(" "))
+    ].join(" ").toLowerCase();
+    return blob.includes(query);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+        未找到匹配“<strong>${query}</strong>”的话题或思路，请尝试其他关键词（如 <span class="en-text">AI, transport, prison, salary</span>）。
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(cat => `
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-base sm:text-lg font-bold text-navy-800">${cat.name}</h3>
+        <span class="text-xs text-slate-500">${cat.ideas.length} 条核心因果链 · ${cat.vocab.length} 个高频词</span>
+      </div>
+
+      <!-- Sub-topics tags -->
+      <div class="mb-4">
+        <div class="text-xs font-bold text-slate-500 mb-1.5">高频考题方向：</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${cat.topics.map(tp => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs en-text">${tp}</span>`).join("")}
+        </div>
+      </div>
+
+      <!-- Ideas Causal Chains -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        ${cat.ideas.map(idea => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+            <div class="text-xs sm:text-sm font-bold text-navy-700 mb-2">${idea.point}</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-800">
+              ${idea.chain.map((step, sIdx) => `
+                <span class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-medium">${step}</span>
+                ${sIdx < idea.chain.length - 1 ? `<span class="text-amber-600 font-bold">→</span>` : ""}
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- High-frequency Vocabulary (Click to Copy) -->
+      <div class="pt-3 border-t border-slate-100">
+        <div class="text-xs font-bold text-slate-500 mb-1.5">高频话题词汇（点击即可复制）：</div>
+        <div class="flex flex-wrap gap-2">
+          ${cat.vocab.map(v => `
+            <button onclick="copyText('${v}')" class="px-2.5 py-1 rounded-lg bg-navy-50 hover:bg-navy-700 text-navy-800 hover:text-white border border-navy-200 text-xs font-medium en-text transition-colors">
+              ${v}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// =========================================================================
+// RENDER TAB 3: PEEL & HIGH-FREQUENCY EXPRESSIONS
+// =========================================================================
+
+function advancePeelStep() {
+  if (state.peelStep < 4) {
+    state.peelStep++;
+    updatePeelUI();
+  } else {
+    showToast("已完成全部 4 步 PEEL 段落展开！");
+  }
+}
+
+function resetPeelStep() {
+  state.peelStep = 1;
+  updatePeelUI();
+}
+
+function updatePeelUI() {
+  document.querySelectorAll(".peel-card").forEach(card => {
+    const step = parseInt(card.getAttribute("data-peel"), 10);
+    if (step <= state.peelStep) {
+      card.classList.remove("opacity-50", "bg-slate-50/60", "border-slate-200");
+      card.classList.add("border-2", "border-navy-700", "bg-navy-50/60");
+    } else {
+      card.classList.add("opacity-50", "bg-slate-50/60", "border", "border-slate-200");
+      card.classList.remove("border-2", "border-navy-700", "bg-navy-50/60");
+    }
+  });
+
+  const parts = [
+    `<span class="text-sky-300">Online learning offers greater flexibility.</span>`,
+    `<span class="text-emerald-300">Students can access learning materials at any time and study at their own pace.</span>`,
+    `<span class="text-indigo-300">This is particularly beneficial for those who have busy schedules or live in remote areas.</span>`,
+    `<span class="text-amber-300">For example, students in rural areas can take online courses offered by top universities without having to move to big cities.</span>`
+  ];
+  document.getElementById("peel-assembled-text").innerHTML = parts.slice(0, state.peelStep).join(" ");
+}
+
+function copyAssembledPeel() {
+  const plainText = document.getElementById("peel-assembled-text").innerText;
+  copyText(plainText);
+}
+
+function initTab3Expressions() {
+  // Causal Table
+  const causalBody = document.getElementById("causal-table-body");
+  causalBody.innerHTML = CAUSAL_EXPRESSIONS.map((row, idx) => `
+    <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"} hover:bg-navy-50/60 transition-colors">
+      <td class="py-2 px-3 font-bold text-slate-800">${row.func}</td>
+      <td class="py-2 px-3">
+        <button onclick="copyText('${row.expr}')" class="text-left text-navy-700 hover:text-navy-900 font-medium en-text underline decoration-slate-300 hover:decoration-navy-700">
+          ${row.expr}
+        </button>
+      </td>
+    </tr>
+  `).join("");
+
+  // Contrast Pills
+  document.getElementById("contrast-list").innerHTML = CONTRAST_EXPRESSIONS.map(exp => `
+    <button onclick="copyText('${exp}')" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-navy-700 text-slate-800 hover:text-white border border-slate-200 text-xs sm:text-sm en-text transition-colors">
+      ${exp}
+    </button>
+  `).join("");
+
+  // Government List
+  document.getElementById("gov-list").innerHTML = GOV_EXPRESSIONS.map(exp => `
+    <button onclick="copyText('${exp}')" class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-navy-700 text-slate-800 hover:text-white border border-slate-200 text-xs sm:text-sm en-text transition-colors flex items-center justify-between">
+      <span>${exp}</span>
+      <span class="text-[11px] opacity-60">复制</span>
+    </button>
+  `).join("");
+
+  // Hedging Cards
+  document.getElementById("hedging-cards").innerHTML = HEDGING_PAIRS.map(pair => `
+    <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/60 flex flex-col justify-between gap-2">
+      <div class="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 en-text">
+        <span class="font-bold">✗ 不推荐：</span><span class="line-through">${pair.bad}</span>
+      </div>
+      <button onclick="copyText('${pair.good}')" class="text-left text-xs text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg px-2.5 py-1.5 en-text transition-colors">
+        <span class="font-bold">✓ 更严谨：</span><span>${pair.good}</span>
+      </button>
+    </div>
+  `).join("");
+}
+
+// =========================================================================
+// RENDER TAB 4: CHECKLIST & 40-MIN EXAM TIMER
+// =========================================================================
+
+function initChecklist() {
+  const grid = document.getElementById("checklist-grid");
+  let itemGlobalIdx = 0;
+
+  grid.innerHTML = CHECKLIST_DATA.map(cat => {
+    const itemsHtml = cat.items.map(text => {
+      const id = `chk-${itemGlobalIdx++}`;
+      const checked = state.checkedItems.has(id);
+      return `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? "bg-emerald-50/70 border-emerald-300" : "bg-slate-50/60 border-slate-200"} hover:border-navy-600 cursor-pointer transition-colors">
+          <input type="checkbox" onchange="toggleChecklistItem('${id}')" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+          <span class="text-xs sm:text-sm ${checked ? "text-emerald-950 font-medium" : "text-slate-700"}">${text}</span>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-bold text-navy-800 pb-1.5 border-b border-slate-200">${cat.category}</h3>
+        <div class="space-y-2">${itemsHtml}</div>
+      </div>
+    `;
+  }).join("");
+
+  updateChecklistProgress();
+}
+
+function toggleChecklistItem(id) {
+  if (state.checkedItems.has(id)) {
+    state.checkedItems.delete(id);
+  } else {
+    state.checkedItems.add(id);
+  }
+  initChecklist();
+}
+
+function resetChecklist() {
+  state.checkedItems.clear();
+  initChecklist();
+}
+
+function updateChecklistProgress() {
+  const count = state.checkedItems.size;
+  const pct = Math.round((count / 14) * 100);
+  document.getElementById("checklist-count").textContent = `${count} / 14`;
+  document.getElementById("checklist-bar").style.width = `${pct}%`;
+}
+
+function toggleExamTimer() {
+  const btn = document.getElementById("exam-timer-btn");
+  const disp = document.getElementById("exam-timer-display");
+  const phase = document.getElementById("exam-phase-label");
+
+  if (state.examRunning) {
+    clearInterval(state.examInterval);
+    state.examRunning = false;
+    btn.textContent = "继续模拟";
+  } else {
+    state.examRunning = true;
+    btn.textContent = "暂停";
+    state.examInterval = setInterval(() => {
+      if (state.examSeconds > 0) {
+        state.examSeconds--;
+        disp.textContent = formatTime(state.examSeconds);
+        const elapsed = 2400 - state.examSeconds;
+        if (elapsed < 300) {
+          phase.textContent = "阶段 1：审题、构思与列提纲（前 5 分钟）";
+          phase.className = "text-xs font-medium text-amber-700";
+        } else if (elapsed < 2100) {
+          phase.textContent = "阶段 2：正文写作（30 分钟核心输出）";
+          phase.className = "text-xs font-medium text-navy-700";
+        } else {
+          phase.textContent = "阶段 3：最后 5 分钟语法与拼写检查！";
+          phase.className = "text-xs font-bold text-emerald-700";
+        }
+      } else {
+        clearInterval(state.examInterval);
+        state.examRunning = false;
+        btn.textContent = "模拟结束";
+        phase.textContent = "40 分钟考试时间到！";
+        showToast("40 分钟 Task 2 全真模拟结束！");
+      }
+    }, 1000);
+  }
+}
+
+function resetExamTimer() {
+  clearInterval(state.examInterval);
+  state.examRunning = false;
+  state.examSeconds = 2400;
+  document.getElementById("exam-timer-display").textContent = "40:00";
+  document.getElementById("exam-timer-btn").textContent = "开始模拟";
+  const phase = document.getElementById("exam-phase-label");
+  phase.textContent = "当前阶段：准备开始";
+  phase.className = "text-xs font-medium text-amber-700";
+}
+
+// =========================================================================
+// INITIALIZE APPLICATION ON DOM LOAD
+// =========================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  renderAllEssayPanels();
+  initIdeasBank();
+  initTab3Expressions();
+  initChecklist();
+});
+</script>
+</body>
+</html>
